@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile Card — Frontend Wizards Stage 0</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <!-- ===== PROFILE CARD ROOT (required test id) ===== -->
+  <article id="profile-card" data-testid="test-profile-card" aria-labelledby="user-name">
+    <!-- ===== AVATAR (figure) ===== -->
+    <figure class="avatar" aria-hidden="false">
+      <!-- image  data-testid exactly as required and include alt well noted-->
+        <img id="avatar-img"
+           src="images/pic1.jpg"
+           alt="User avatar"
+           data-testid="test-user-avatar" />
+      <figcaption class="sr-only" style="position: absolute; left: -9999px;">
+        Profile photo of the user
+      </figcaption>
+    </figure>
+
+    <!-- ===== MAIN CONTENT (semantic section) ===== -->
+    <section class="content" aria-label="Profile content">
+      <header class="card-header">
+        <!-- Name (visible heading) - required data-testid -->
+        <h2 id="user-name" class="name" data-testid="test-user-name">Nnamdi Raymond Nnadi</h2>
+
+        <!-- small actions or meta (kept minimal) -->
+        <div class="meta-actions" aria-hidden="true">
+        </div>
+      </header>
+
+      <!-- Short biography -->
+      <p class="bio" data-testid="test-user-bio">
+        Frontend Developer with 2 years of experience in building accessible, responsive, and user-friendly web applications. Skilled in creating engaging interfaces and continuously exploring new technologies to enhance performance and user experience.
+      <!-- Current time as milliseconds -->
+      <div class="meta" aria-live="polite">
+        <div class="time" id="time-ms" data-testid="test-user-time" title="Current time in milliseconds"></div>
+      </div>
+      
+      <div class="id-box" data-testid="user-id">
+        <img src="https://img.icons8.com/emoji/48/alarm-clock-emoji.png" alt="Clock icon" />
+        <span>1760742408215</span>
+      </div>
+
+      <!-- Social links inside nav (data-testid required on container) -->
+      <nav class="social-links" aria-label="User social links" data-testid="test-user-social-links">
+        <ul>
+          <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-twitter">Twitter</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-github">GitHub</a></li>
+          <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-linkedin">LinkedIn</a></li>
+          <li><a href="https://Facebook.com" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-linkedin">Facebook</a></li>
+
+        </ul>
+      </nav>
+
+      <!-- Hobbies and Dislikes lists -->
+      <div class="lists" role="region" aria-label="Hobbies and dislikes">
+        <div>
+          <h3>Hobbies</h3>
+          <ul data-testid="test-user-hobbies" aria-label="Hobbies list">
+            <li>Reading</li>
+            <li>Coding</li>
+            <li>Gaming</li>
+            <li>Football</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Dislikes</h3>
+          <ul data-testid="test-user-dislikes" aria-label="Dislikes list">
+            <li>Unclear requirements</li>
+            <li>Deprecated APIs</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Controls to change avatar: URL + file upload (file used to create object URL) -->
+      <div class="controls" aria-hidden="false">
+        <label for="avatar-url" class="sr-only" style="position: absolute; left: -9999px;">Avatar image URL</label>
+        <input id="avatar-url" type="url" placeholder="Paste avatar image URL" aria-label="Avatar URL" />
+        <label for="avatar-file" class="sr-only" style="position: absolute; left: -9999px;">Upload avatar file</label>
+        <input id="avatar-file" type="file" accept="image/*" aria-label="Upload avatar image" />
+        <button id="reset-avatar" type="button" aria-label="Reset avatar to default">Reset</button>
+      </div>
+    </section>
+  </article>
+
+    <script src="main.js"></script>
+</body>
+</html>
