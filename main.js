@@ -52,3 +52,52 @@ document.addEventListener('DOMContentLoaded', () => {
       clearInterval(timeInterval);
     });
   });
+
+
+  // New one
+
+  // Simple form validation
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const message = document.getElementById('message');
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const messageError = document.getElementById('message-error');
+
+    let isValid = true;
+
+    // Name validation
+    if (!name.value.trim()) {
+      nameError.textContent = 'Full name is required';
+      isValid = false;
+    } else {
+      nameError.textContent = '';
+    }
+
+    // Email validation
+    if (!email.value.trim()) {
+      emailError.textContent = 'Email is required';
+      isValid = false;
+    } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
+      emailError.textContent = 'Invalid email address';
+      isValid = false;
+    } else {
+      emailError.textContent = '';
+    }
+
+    // Message validation
+    if (!message.value.trim()) {
+      messageError.textContent = 'Message is required';
+      isValid = false;
+    } else {
+      messageError.textContent = '';
+    }
+
+    if (isValid) {
+      alert('Message sent successfully!');
+      this.reset();
+    }
+  });

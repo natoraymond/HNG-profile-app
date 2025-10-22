@@ -1,112 +1,197 @@
+ /* ===== Global and utility ===== */
+:root {
+  --card-bg: #fff;
+  --page-bg: #f3f6f9;
+  --accent: #2563eb;
+  --muted: #6b7280;
+  --radius: 12px;
+  --max-width: 760px;
+}
 
-    /* ===== Global and utility ===== */
-    :root{
-      --card-bg: #fff;
-      --page-bg: #f3f6f9;
-      --accent: #2563eb;
-      --muted: #6b7280;
-      --radius: 12px;
-      --max-width: 760px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background:var(--page-bg);
-      color:#111827;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:24px;
-      line-height:1.4;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    /* ===== Card container ===== */
-    article#profile-card {
-      background:var(--card-bg);
-      max-width:var(--max-width);
-      width:100%;
-      border-radius:var(--radius);
-      box-shadow: 0 6px 20px rgba(16,24,40,0.06);
-      padding:20px;
-      display:flex;
-      gap:20px;
-      align-items:flex-start;
-      transition:transform .12s ease;
-    }
-    /* keyboard / mouse hover affordance */
-    article#profile-card:focus-within,
-    article#profile-card:hover{ transform: translateY(-4px); }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111827;
+  line-height: 1.4;
 
-    /* ===== Avatar area ===== */
-    figure.avatar {
-      margin:0;
-      min-width:96px;
-      max-width:160px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      flex-direction:column;
-    }
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
 
-    figure.avatar img {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #4CAF50;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+/* ===== Navbar ===== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  font-size: 1rem;
+  background-color: #6b7280;
+  color: #f3f6f9;
+}
 
+.main-nav {
+  padding: 12px 20px;
+  text-align: center;
+}
 
-    figure.avatar img:hover {
-      transform: scale(1.05);
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
-    }
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover; 
-      display: block;
-    }
-    .sr-only {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 1rem;
+  padding: 1rem;
+}
 
-    figure.avatar figcaption{
-      margin-top:8px;
-      font-size:12px;
-      color:var(--muted);
-    }
+.main-nav a {
+  text-decoration: none;
+  /* color: var(--accent); */
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+  color: #f3f6f9;
 
-    /* ===== Content area ===== */
-    section.content {
-      flex:1 1 auto;
-      min-width:0; 
-    }
-    header.card-header{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:12px;
-      margin-bottom:8px;
-    }
-    h2.name {
-      margin:0;
-      font-size:1.15rem;
-      line-height:1.2;
-      word-break:break-word;
-    }
-    p.bio {
-      margin:8px 0 12px 0;
-      color:var(--muted);
-    }
+}
+
+/* .main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  background: #e8f0ff;
+  color: #1d4ed8;
+} */
+
+/* ===== Main content ===== */
+main {
+  padding: 100px 24px 40px; /* space for fixed navbar */
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== Card container ===== */
+article#profile-card {
+  background: var(--card-bg);
+  max-width: var(--max-width);
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: transform .12s ease;
+}
+
+/* article#profile-card:focus-within,
+article#profile-card:hover {
+  transform: translateY(-4px);
+} */
+
+/* ===== Avatar ===== */
+figure.avatar {
+  margin: 0;
+  min-width: 96px;
+  max-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+figure.avatar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4CAF50;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+figure.avatar img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Responsive (for phones) ===== */
+@media (max-width: 720px) {
+  main {
+    padding: 80px 16px;
+  }
+
+  article#profile-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  figure.avatar img {
+    width: 90px;
+    height: 90px;
+  }
+
+  header.card-header {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+ /* ===== About & Contact Pages ===== */
+.about-page, .contact-page {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-page .bio,
+.contact-page .bio {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#contact-form .controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#contact-form input,
+#contact-form textarea {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+#contact-form button {
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#contact-form button:hover {
+  background: #1d4ed8;
+}
+
+    /*=======Navabar end========*/
+   
     /*=========id-box===========*/
 
     .id-box {
@@ -204,6 +289,12 @@
       outline-offset:2px;
       border-radius:8px;
     }
+    footer{
+      text-align: center;
+      font-size: 1rem;
+      background-color: #6b7280;
+      color: #f3f6f9;
+    }
 
     /* ===== Responsive behavior ===== 720px*/
     @media (max-width:720px){
@@ -248,6 +339,20 @@
       .meta {
         justify-content: center;
         text-align: center;
+      }
+
+      footer{
+        text-align: center;
+        font-size: 1rem;
+        background-color: #6b7280;
+        color: #f3f6f9;
+        
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        gap: 8px;
       }
 
     }
